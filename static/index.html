@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EligiCheck</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='30' height='30' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 15.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g3" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#lg)"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        EligiCheck
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="top-right" id="topRight"></div>
+    </header>
+
+    <!-- SIGN IN -->
+    <main id="loginView" class="hidden">
+      <div class="login">
+        <section>
+          <h1>Apply in your own words. AI checks it twice.</h1>
+          <p class="lede">Write your details like a message. EligiCheck turns them into a form, double-checks with a second AI, and applies the program's rules.</p>
+          <div class="steps3">
+            <div><b class="chip c1">1</b><span>An AI model reads your text and quotes where each detail came from.</span></div>
+            <div><b class="chip c2">2</b><span>A second model from another provider reads it again on its own.</span></div>
+            <div><b class="chip c3">3</b><span>Fixed rules decide. Anything unclear goes to a person.</span></div>
+          </div>
+        </section>
+        <section class="glass">
+          <h2 style="margin-bottom:16px">Sign in</h2>
+          <form id="loginForm">
+            <label>Username <input id="loginUser" autocomplete="username" required></label>
+            <label>Password <input id="loginPass" type="password" autocomplete="current-password" required></label>
+            <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+            <p id="loginError" class="error-text" role="alert"></p>
+          </form>
+          <details class="demo-accounts">
+            <summary>Demo accounts</summary>
+            <table>
+              <tr><td>admin / admin123</td><td>Administrator</td></tr>
+              <tr><td>riya / riya1234</td><td>Applicant, roll no. 12204</td></tr>
+              <tr><td>arjun / arjun1234</td><td>Applicant, roll no. 12205</td></tr>
+              <tr><td>sara / sara1234</td><td>Applicant, roll no. 12206</td></tr>
+            </table>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <!-- APPLICANT: apply -->
+    <main id="applyView" class="hidden">
+      <div class="apply-grid">
+        <section class="glass">
+          <h2>New application</h2>
+          <p class="muted">Just write it like a message. AI does the form.</p>
+          <label style="margin-top:14px">Program <select id="programSelect"></select></label>
+          <div id="programInfo"></div>
+          <label>Your details
+            <textarea id="appText" rows="8" placeholder="I am Riya, roll no. 12204. My CGPA is 8.6 and my family income is 3.5 lakh per year."></textarea>
+          </label>
+          <div class="row">
+            <button class="btn primary" id="submitBtn" style="flex:1">Check with AI</button>
+            <label class="icon-btn" title="Attach a text file" style="margin:0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+              <input type="file" id="fileInput" accept=".txt,.md,.csv,text/plain" aria-label="Attach a text file">
+            </label>
+          </div>
+          <p id="fileInfo" class="muted small" style="margin-top:8px"></p>
+          <p id="submitInfo" class="muted small" aria-live="polite"></p>
+        </section>
+        <section class="result-col" id="resultPanel" aria-live="polite"></section>
+      </div>
+    </main>
+
+    <!-- APPLICANT: my applications -->
+    <main id="mineView" class="hidden">
+      <section class="glass">
+        <h2>My applications</h2>
+        <p class="muted">Open one to see its decision and every step.</p>
+        <div id="myApps"></div>
+      </section>
+    </main>
+
+    <!-- APPLICANT: ask -->
+    <main id="askView" class="hidden">
+      <section class="glass" style="max-width:760px">
+        <h2>Ask AI about my records</h2>
+        <p class="muted">Answers come only from your saved applications. If something is not on record, you are told so instead of getting a guess.</p>
+        <div class="row" style="margin-top:14px"><input id="askInput" placeholder="What is the status of my application?" aria-label="Question"><button class="btn" id="askBtn">Ask</button></div>
+        <div id="askAnswer"></div>
+      </section>
+    </main>
+
+    <!-- ADMIN -->
+    <main id="adminView" class="hidden">
+      <section id="adminPanel"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>
